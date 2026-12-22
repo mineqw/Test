@@ -1,431 +1,492 @@
+```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محاسبه بازیابی</title>
+<title>Jaw Crusher Selector</title>
+
 <style>
-  /* ---------- ریست واقع‌گرایانه ---------- */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+}
 
-  :root {
-    --bg:          #ece9e2;
-    --surface:     #ffffff;
-    --surface-2:   #f7f6f3;
-    --border:      #d4d0c7;
-    --border-strong:#b8b3a7;
-    --text:        #23211d;
-    --text-muted:  #6d685e;
-    --text-faint:  #9a948a;
-    --accent:      #1f5c4d;   /* سبز تیره سازمانی */
-    --accent-hover:#174a3e;
-    --accent-soft: #e3ede9;
-    --danger:      #a33a2c;
-    --focus-ring:  rgba(31,92,77,0.18);
-    --radius:      6px;
-    --radius-sm:   4px;
-  }
+body {
+    margin: 0;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f2f5f9;
+    color: #1e293b;
+}
 
-  html { font-size: 16px; }
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-  body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 20px;
-    background: var(--bg);
-    font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+.header {
+    background: #172f4d;
+    color: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
 
-  /* ---------- پنل ---------- */
-  .panel {
-    width: 100%;
-    max-width: 440px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow:
-      0 1px 2px rgba(35,33,29,0.04),
-      0 8px 24px -12px rgba(35,33,29,0.10);
-  }
+.header h1 {
+    margin: 0 0 12px;
+    font-size: 25px;
+}
 
-  /* ---------- سربرگ ---------- */
-  .panel-head {
-    padding: 20px 24px 18px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
-    border-radius: var(--radius) var(--radius) 0 0;
-  }
+.header p {
+    margin: 0;
+    color: #d3deeb;
+    font-size: 13px;
+    line-height: 2;
+}
 
-  .panel-head h1 {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: -0.1px;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #00000008;
+}
 
-  .panel-head h1::before {
-    content: "";
-    width: 3px;
-    height: 16px;
-    background: var(--accent);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
+.panel h2 {
+    font-size: 18px;
+    margin: 0 0 22px;
+    color: #173b60;
+}
 
-  .panel-head p {
-    margin-top: 6px;
-    padding-right: 12px;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
 
-  /* ---------- بدنه ---------- */
-  .panel-body { padding: 24px; }
-
-  .field { margin-bottom: 18px; }
-  .field:last-of-type { margin-bottom: 22px; }
-
-  .field label {
+.field label {
     display: block;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 6px;
-  }
+    font-size: 13px;
+    margin-bottom: 9px;
+    font-weight: bold;
+}
 
-  .field label .hint {
-    font-weight: 400;
-    color: var(--text-faint);
-    font-size: 0.75rem;
-    margin-right: 4px;
-  }
-
-  /* wrapper برای prefix/suffix */
-  .input-wrap {
-    position: relative;
-    display: flex;
-    align-items: stretch;
-  }
-
-  .field input {
+.field input {
     width: 100%;
-    height: 40px;
-    padding: 0 12px;
-    font-family: inherit;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-sm);
+    padding: 12px;
+    border: 1px solid #d5deea;
+    border-radius: 8px;
+    font-size: 15px;
     outline: none;
-    transition: border-color .12s, box-shadow .12s;
-    font-variant-numeric: tabular-nums;
-  }
+    direction: ltr;
+}
 
-  .field input::placeholder {
-    color: var(--text-faint);
-    font-weight: 400;
-  }
+.field input:focus {
+    border-color: #2874bd;
+    box-shadow: 0 0 0 3px #2874bd18;
+}
 
-  .field input:hover { border-color: #9c968a; }
-
-  .field input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--focus-ring);
-  }
-
-  /* حذف spinner */
-  .field input::-webkit-outer-spin-button,
-  .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .field input[type=number] { -moz-appearance: textfield; }
-
-  /* واحد کنار فیلد */
-  .unit {
-    position: absolute;
-    left: 1px;
-    top: 1px;
-    bottom: 1px;
-    width: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--surface-2);
-    border-right: 1px solid var(--border);
-    border-radius: 0 3px 3px 0;
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    pointer-events: none;
-  }
-  .has-unit input { padding-left: 50px; }
-
-  /* ---------- دکمه ---------- */
-  .btn {
-    width: 100%;
-    height: 42px;
-    font-family: inherit;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.1px;
-    color: #fff;
-    background: var(--accent);
-    border: 1px solid var(--accent-hover);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    transition: background .15s, box-shadow .15s;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 1px 2px rgba(0,0,0,0.08);
-  }
-
-  .btn:hover { background: var(--accent-hover); }
-
-  .btn:active {
-    box-shadow: 0 1px 3px rgba(0,0,0,0.15) inset;
-    transform: translateY(0.5px);
-  }
-
-  .btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--focus-ring);
-  }
-
-  /* ---------- خطا ---------- */
-  .error {
-    display: none;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 14px;
-    padding: 9px 12px;
-    font-size: 0.8125rem;
-    color: var(--danger);
-    background: #fbf1ef;
-    border: 1px solid #e9cdc7;
-    border-radius: var(--radius-sm);
-  }
-  .error.show { display: flex; }
-
-  .error::before {
-    content: "!";
-    flex-shrink: 0;
-    width: 16px; height: 16px;
-    margin-top: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.unit {
     font-size: 11px;
-    font-weight: 800;
-    color: #fff;
-    background: var(--danger);
-    border-radius: 50%;
-  }
+    color: #64748b;
+    margin-top: 6px;
+}
 
-  /* ---------- نتیجه ---------- */
-  .result {
+button {
+    border: none;
+    background: #1768ac;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
     margin-top: 22px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    overflow: hidden;
-    display: none;
-  }
-  .result.show { display: block; }
+}
 
-  .result-head {
-    padding: 9px 14px;
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-  }
+button:hover {
+    background: #104e84;
+}
 
-  .result-body { padding: 4px 14px; }
-
-  .result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 9px 0;
-    font-size: 0.875rem;
-  }
-  .result-row + .result-row { border-top: 1px solid #eeebe4; }
-
-  .result-row .k { color: var(--text-muted); }
-  .result-row .v {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-  }
-
-  .result-row.total {
-    margin: 0 -14px;
-    padding: 12px 14px;
-    background: var(--accent-soft);
-    border-top: 1px solid #cfddd7 !important;
-  }
-  .result-row.total .k {
-    font-weight: 700;
-    color: var(--accent-hover);
-    font-size: 0.8125rem;
-  }
-  .result-row.total .v {
-    font-size: 1.125rem;
-    font-weight: 800;
-    color: var(--accent-hover);
-    letter-spacing: -0.2px;
-  }
-
-  /* ---------- پانویس ---------- */
-  .panel-foot {
-    padding: 12px 24px;
-    border-top: 1px solid var(--border);
-    background: var(--surface-2);
-    border-radius: 0 0 var(--radius) var(--radius);
-    font-size: 0.75rem;
-    color: var(--text-faint);
+.results-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
 
-  .panel-foot .dot {
+.results-title h2 {
+    margin: 0;
+}
+
+.count {
+    background: #e8f2fc;
+    color: #1768ac;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.model-card {
+    border: 1px solid #e0e7ef;
+    border-radius: 11px;
+    padding: 18px;
+    background: white;
+}
+
+.model-card.best {
+    border: 2px solid #23976a;
+    background: #fafffc;
+}
+
+.model-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.model-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #173b60;
+}
+
+.rank {
+    font-size: 11px;
+    background: #edf2f7;
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+.best .rank {
+    background: #d9f4e7;
+    color: #168052;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.spec {
+    background: #f5f7fa;
+    padding: 10px;
+    border-radius: 7px;
+}
+
+.spec small {
+    color: #64748b;
+    display: block;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.spec strong {
+    font-size: 14px;
+    direction: ltr;
     display: inline-block;
-    width: 6px; height: 6px;
-    margin-left: 6px;
-    background: #5aa87e;
-    border-radius: 50%;
-    vertical-align: middle;
-  }
+}
 
-  @media (max-width: 420px) {
-    .panel-head, .panel-body { padding-right: 18px; padding-left: 18px; }
-    .panel-foot { padding-right: 18px; padding-left: 18px; }
-  }
+.score-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin: 12px 0 7px;
+}
+
+.progress {
+    height: 7px;
+    background: #e5eaf0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #278b65;
+    border-radius: 10px;
+}
+
+.reason {
+    font-size: 12px;
+    color: #526174;
+    line-height: 2;
+    margin-top: 12px;
+}
+
+.warning {
+    background: #fff8e9;
+    border: 1px solid #f4dfae;
+    color: #805c12;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    color: #8995a5;
+    font-size: 11px;
+    padding: 20px;
+}
+
+@media(max-width:750px) {
+    .form-grid,
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<form class="panel" id="form" novalidate>
-  <div class="panel-head">
-    <h1>محاسبه بازیابی</h1>
-    <p>مقدار اولیه و درصد بازیابی را وارد کنید تا نتیجه محاسبه شود.</p>
-  </div>
+<div class="container">
 
-  <div class="panel-body">
-    <div class="field">
-      <label for="initial">مقدار اولیه</label>
-      <div class="input-wrap">
-        <input type="number" id="initial" placeholder="۰" step="any" inputmode="decimal" autocomplete="off">
-      </div>
+<header class="header">
+    <h1>سیستم انتخاب سنگ‌شکن فکی</h1>
+    <p>
+        Jaw Crusher Selection Tool<br>
+        انتخاب و مقایسه مدل‌های سنگ‌شکن فکی بر اساس ظرفیت خوراک،
+        دانه‌بندی ورودی و دانه‌بندی محصول خروجی
+    </p>
+</header>
+
+<section class="panel">
+
+    <h2>مشخصات طراحی و خوراک</h2>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>ظرفیت خوراک (Throughput)</label>
+            <input type="number" id="tonnage" value="200" min="1">
+            <div class="unit">تن بر ساعت (t/h)</div>
+        </div>
+
+        <div class="field">
+            <label>حداکثر ابعاد خوراک (Maximum Feed Size)</label>
+            <input type="number" id="feed" value="500" min="1">
+            <div class="unit">میلی‌متر (mm)</div>
+        </div>
+
+        <div class="field">
+            <label>دانه‌بندی محصول (CSS)</label>
+            <input type="number" id="css" value="100" min="1">
+            <div class="unit">میلی‌متر (mm)</div>
+        </div>
+
     </div>
 
-    <div class="field">
-      <label for="percent">درصد بازیابی <span class="hint">(۰ تا ۱۰۰)</span></label>
-      <div class="input-wrap has-unit">
-        <input type="number" id="percent" placeholder="۰" step="any" min="0" max="100" inputmode="decimal" autocomplete="off">
-        <span class="unit">٪</span>
-      </div>
+    <button onclick="calculate()">پیشنهاد مدل‌های مناسب</button>
+
+</section>
+
+<section class="panel hidden" id="resultPanel">
+
+    <div class="results-title">
+        <h2>نتایج انتخاب سنگ‌شکن</h2>
+        <span class="count" id="resultCount"></span>
     </div>
 
-    <button class="btn" type="submit">محاسبه</button>
+    <div class="results-grid" id="results"></div>
 
-    <div class="error" id="error"></div>
+    <div class="warning">
+        توجه: اطلاعات ظرفیت و مشخصات مدل‌ها در این نسخه، داده‌های نمونه و
+        فرضی برای نمایش عملکرد ابزار هستند و مشخصات کاتالوگی سازندگان نیستند.
+        انتخاب نهایی باید با منحنی ظرفیت سازنده، سختی و سایندگی سنگ،
+        چگالی بالک، رطوبت و شرایط عملیاتی کنترل شود.
+    </div>
 
-    <section class="result" id="result" aria-live="polite">
-      <div class="result-head">نتیجه محاسبه</div>
-      <div class="result-body">
-        <div class="result-row">
-          <span class="k">مقدار اولیه</span>
-          <span class="v" id="oInitial">—</span>
-        </div>
-        <div class="result-row">
-          <span class="k">درصد بازیابی</span>
-          <span class="v" id="oPercent">—</span>
-        </div>
-        <div class="result-row total">
-          <span class="k">مقدار بازیابی‌شده</span>
-          <span class="v" id="oResult">—</span>
-        </div>
-      </div>
-    </section>
-  </div>
+</section>
 
-  <div class="panel-foot">
-    <span>محاسبه‌گر بازیابی</span>
-    <span><i class="dot"></i>آماده</span>
-  </div>
-</form>
+<div class="footer">
+    Jaw Crusher Selection Tool | Preliminary Engineering Application
+</div>
+
+</div>
 
 <script>
-  const form      = document.getElementById('form');
-  const initialEl = document.getElementById('initial');
-  const percentEl = document.getElementById('percent');
-  const errorBox  = document.getElementById('error');
-  const resultBox = document.getElementById('result');
-  const oInitial  = document.getElementById('oInitial');
-  const oPercent  = document.getElementById('oPercent');
-  const oResult   = document.getElementById('oResult');
 
-  const fmt = (n) => {
-    const rounded = Math.round(n * 100) / 100;
-    const str = Number.isInteger(rounded)
-      ? rounded.toString()
-      : rounded.toFixed(2).replace(/\.?0+$/, '');
-    return str.replace(/\B(?=(\d{3})+(?!\d))/g, '،');
-  };
+// Sample equipment database
+// All values are illustrative, not manufacturer specifications.
 
-  function setError(msg) {
-    errorBox.textContent = msg;
-    errorBox.classList.add('show');
-    resultBox.classList.remove('show');
-  }
+const crushers = [
+    {name:"JC 150×250", opening:150, width:250, capacity:5, maxCSS:40},
+    {name:"JC 200×300", opening:200, width:300, capacity:15, maxCSS:50},
+    {name:"JC 250×400", opening:250, width:400, capacity:25, maxCSS:60},
+    {name:"JC 400×600", opening:400, width:600, capacity:60, maxCSS:100},
+    {name:"JC 500×750", opening:500, width:750, capacity:100, maxCSS:125},
+    {name:"JC 600×900", opening:600, width:900, capacity:150, maxCSS:150},
+    {name:"JC 750×1060", opening:750, width:1060, capacity:250, maxCSS:180},
+    {name:"JC 900×1200", opening:900, width:1200, capacity:350, maxCSS:200},
+    {name:"JC 1000×1200", opening:1000, width:1200, capacity:450, maxCSS:250},
+    {name:"JC 1200×1500", opening:1200, width:1500, capacity:600, maxCSS:300}
+];
 
-  function clearError() {
-    errorBox.classList.remove('show');
-    errorBox.textContent = '';
-  }
+function calculate() {
 
-  function calculate(e) {
-    e && e.preventDefault();
-    clearError();
+    const Q = Number(document.getElementById("tonnage").value);
+    const feed = Number(document.getElementById("feed").value);
+    const css = Number(document.getElementById("css").value);
 
-    const initialRaw = initialEl.value.trim();
-    const percentRaw = percentEl.value.trim();
-
-    if (initialRaw === '' || percentRaw === '') {
-      return setError('هر دو مقدار را وارد کنید.');
+    if(!Q || !feed || !css || Q<=0 || feed<=0 || css<=0) {
+        alert("لطفاً تمام مقادیر را به‌درستی وارد کنید.");
+        return;
     }
 
-    const initial = Number(initialRaw);
-    const percent = Number(percentRaw);
-
-    if (!Number.isFinite(initial) || !Number.isFinite(percent)) {
-      return setError('مقادیر وارد شده معتبر نیستند.');
-    }
-    if (initial < 0) return setError('مقدار اولیه نمی‌تواند منفی باشد.');
-    if (percent < 0 || percent > 100) {
-      return setError('درصد بازیابی باید بین ۰ تا ۱۰۰ باشد.');
+    if(css >= feed) {
+        alert("مقدار CSS باید کوچک‌تر از ابعاد خوراک باشد.");
+        return;
     }
 
-    const recovered = initial * (percent / 100);
+    let results = crushers.map(c => {
 
-    oInitial.textContent = fmt(initial);
-    oPercent.textContent = fmt(percent) + '٪';
-    oResult.textContent  = fmt(recovered);
+        let feedOK = feed <= c.opening * 0.8;
+        let capacityOK = Q <= c.capacity;
+        let cssOK = css <= c.maxCSS;
 
-    resultBox.classList.add('show');
-  }
+        let score = 0;
 
-  form.addEventListener('submit', calculate);
+        if(feedOK) score += 40;
+        if(capacityOK) score += 40;
+        if(cssOK) score += 20;
+
+        // Additional preference for smaller suitable equipment
+        if(feedOK && capacityOK && cssOK) {
+            score += Math.max(0, 10 - (c.capacity-Q)/c.capacity*10);
+        }
+
+        return {
+            ...c,
+            score: Math.min(100, Math.round(score)),
+            feedOK,
+            capacityOK,
+            cssOK
+        };
+
+    });
+
+    results.sort((a,b) => {
+
+        const aValid = a.feedOK && a.capacityOK && a.cssOK;
+        const bValid = b.feedOK && b.capacityOK && b.cssOK;
+
+        if(aValid !== bValid) return aValid ? -1 : 1;
+
+        return a.score - b.score || a.capacity-b.capacity;
+    });
+
+    const suitable = results.filter(c =>
+        c.feedOK && c.capacityOK && c.cssOK
+    );
+
+    const output = document.getElementById("results");
+    output.innerHTML = "";
+
+    results.forEach((c,i) => {
+
+        let best = i === 0 && suitable.length > 0;
+
+        let status = [];
+
+        status.push(c.feedOK ? "ابعاد خوراک قابل قبول" : "دهانه ورودی ناکافی");
+        status.push(c.capacityOK ? "ظرفیت اسمی کافی" : "ظرفیت ناکافی");
+        status.push(c.cssOK ? "CSS در محدوده مدل" : "CSS خارج از محدوده مدل");
+
+        output.innerHTML += `
+            <div class="model-card ${best ? 'best' : ''}">
+
+                <div class="model-head">
+                    <div class="model-name">${c.name}</div>
+                    <div class="rank">
+                        ${best ? "پیشنهاد اول" : "رتبه " + (i+1)}
+                    </div>
+                </div>
+
+                <div class="specs">
+
+                    <div class="spec">
+                        <small>ابعاد دهانه ورودی</small>
+                        <strong>${c.opening} × ${c.width}</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>ظرفیت نمونه</small>
+                        <strong>${c.capacity} t/h</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>حداکثر CSS فرضی</small>
+                        <strong>${c.maxCSS} mm</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>ظرفیت درخواستی</small>
+                        <strong>${Q} t/h</strong>
+                    </div>
+
+                </div>
+
+                <div class="score-line">
+                    <span>امتیاز تطابق اولیه</span>
+                    <strong>${c.score}%</strong>
+                </div>
+
+                <div class="progress">
+                    <div style="width:${c.score}%"></div>
+                </div>
+
+                <div class="reason">
+                    ${status.join(" | ")}
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("resultCount").innerText =
+        suitable.length + " مدل دارای شرایط اولیه قابل قبول";
+
+    document.getElementById("resultPanel").classList.remove("hidden");
+
+    document.getElementById("resultPanel").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
 </script>
+
 </body>
 </html>
+```
