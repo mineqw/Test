@@ -7,261 +7,198 @@
 <title>Jaw Crusher Selector</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Tahoma,Arial,sans-serif;
+    background:#f2f5f9;
+    color:#263445;
 }
 
-body {
-    margin: 0;
-    font-family: Tahoma, Arial, sans-serif;
-    background: #f2f5f9;
-    color: #1e293b;
+.container{
+    max-width:1050px;
+    margin:35px auto;
+    padding:18px;
 }
 
-.container {
-    max-width: 1150px;
-    margin: 35px auto;
-    padding: 20px;
+.header{
+    background:#193653;
+    color:white;
+    padding:28px;
+    border-radius:12px;
+    margin-bottom:22px;
 }
 
-.header {
-    background: #172f4d;
-    color: white;
-    padding: 28px;
-    border-radius: 14px;
-    margin-bottom: 22px;
+.header h1{
+    font-size:23px;
+    margin:0 0 12px;
 }
 
-.header h1 {
-    margin: 0 0 12px;
-    font-size: 25px;
+.header p{
+    font-size:13px;
+    line-height:2;
+    color:#d5e0eb;
+    margin:0;
 }
 
-.header p {
-    margin: 0;
-    color: #d3deeb;
-    font-size: 13px;
-    line-height: 2;
+.panel{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 3px 12px #00000008;
 }
 
-.panel {
-    background: white;
-    border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px #00000008;
+.panel h2{
+    color:#193653;
+    font-size:17px;
+    margin:0 0 22px;
 }
 
-.panel h2 {
-    font-size: 18px;
-    margin: 0 0 22px;
-    color: #173b60;
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+.field label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:9px;
 }
 
-.field label {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 9px;
-    font-weight: bold;
+.field input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d5deea;
+    border-radius:7px;
+    font-size:15px;
+    direction:ltr;
 }
 
-.field input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #d5deea;
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
-    direction: ltr;
+.field input:focus{
+    outline:none;
+    border-color:#2874bd;
 }
 
-.field input:focus {
-    border-color: #2874bd;
-    box-shadow: 0 0 0 3px #2874bd18;
+.unit{
+    color:#8290a0;
+    font-size:11px;
+    margin-top:6px;
 }
 
-.unit {
-    font-size: 11px;
-    color: #64748b;
-    margin-top: 6px;
+button{
+    background:#1768ac;
+    color:white;
+    border:0;
+    border-radius:7px;
+    padding:13px 28px;
+    font-family:inherit;
+    cursor:pointer;
+    margin-top:22px;
+    font-size:14px;
 }
 
-button {
-    border: none;
-    background: #1768ac;
-    color: white;
-    padding: 13px 28px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-family: inherit;
-    margin-top: 22px;
+button:hover{
+    background:#104e84;
 }
 
-button:hover {
-    background: #104e84;
+.result-summary{
+    background:#eef5fb;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:18px;
+    font-size:13px;
+    line-height:2;
 }
 
-.results-title {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
+.model-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
 }
 
-.results-title h2 {
-    margin: 0;
+.model{
+    border:1px solid #dfe6ed;
+    border-radius:9px;
+    padding:17px;
+    background:#fff;
 }
 
-.count {
-    background: #e8f2fc;
-    color: #1768ac;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 12px;
+.model h3{
+    color:#173b60;
+    font-size:16px;
+    margin:0;
 }
 
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+.model-company{
+    color:#64748b;
+    font-size:12px;
+    margin-top:6px;
 }
 
-.model-card {
-    border: 1px solid #e0e7ef;
-    border-radius: 11px;
-    padding: 18px;
-    background: white;
+.model-details{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:16px;
 }
 
-.model-card.best {
-    border: 2px solid #23976a;
-    background: #fafffc;
+.detail{
+    background:#f4f7fa;
+    padding:11px;
+    border-radius:6px;
 }
 
-.model-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    gap: 8px;
+.detail small{
+    display:block;
+    color:#64748b;
+    font-size:11px;
+    margin-bottom:7px;
 }
 
-.model-name {
-    font-size: 17px;
-    font-weight: bold;
-    color: #173b60;
+.detail strong{
+    font-size:14px;
+    direction:ltr;
+    display:inline-block;
 }
 
-.rank {
-    font-size: 11px;
-    background: #edf2f7;
-    padding: 6px 9px;
-    border-radius: 6px;
+.no-result{
+    padding:25px;
+    background:#fff8e9;
+    color:#805c12;
+    border-radius:8px;
+    text-align:center;
+    font-size:13px;
+    line-height:2;
 }
 
-.best .rank {
-    background: #d9f4e7;
-    color: #168052;
+.notice{
+    margin-top:18px;
+    padding:13px;
+    border:1px solid #eadcae;
+    background:#fffaf0;
+    color:#745c26;
+    font-size:11px;
+    line-height:2;
+    border-radius:7px;
 }
 
-.specs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 15px 0;
+.hidden{display:none}
+
+.footer{
+    text-align:center;
+    color:#8995a5;
+    font-size:11px;
+    padding:20px;
 }
 
-.spec {
-    background: #f5f7fa;
-    padding: 10px;
-    border-radius: 7px;
-}
-
-.spec small {
-    color: #64748b;
-    display: block;
-    font-size: 11px;
-    margin-bottom: 6px;
-}
-
-.spec strong {
-    font-size: 14px;
-    direction: ltr;
-    display: inline-block;
-}
-
-.score-line {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    margin: 12px 0 7px;
-}
-
-.progress {
-    height: 7px;
-    background: #e5eaf0;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.progress div {
-    height: 100%;
-    background: #278b65;
-    border-radius: 10px;
-}
-
-.reason {
-    font-size: 12px;
-    color: #526174;
-    line-height: 2;
-    margin-top: 12px;
-}
-
-.warning {
-    background: #fff8e9;
-    border: 1px solid #f4dfae;
-    color: #805c12;
-    padding: 13px;
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 2;
-    margin-top: 18px;
-}
-
-.hidden {
-    display: none;
-}
-
-.footer {
-    text-align: center;
-    color: #8995a5;
-    font-size: 11px;
-    padding: 20px;
-}
-
-@media(max-width:750px) {
-    .form-grid,
-    .results-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        margin: 10px auto;
-        padding: 12px;
-    }
-
-    .header h1 {
-        font-size: 20px;
-    }
+@media(max-width:750px){
+    .form-grid{grid-template-columns:1fr}
+    .model-details{grid-template-columns:repeat(2,1fr)}
+    .container{margin:10px auto}
 }
 </style>
 </head>
@@ -274,209 +211,411 @@ button:hover {
     <h1>سیستم انتخاب سنگ‌شکن فکی</h1>
     <p>
         Jaw Crusher Selection Tool<br>
-        انتخاب و مقایسه مدل‌های سنگ‌شکن فکی بر اساس ظرفیت خوراک،
-        دانه‌بندی ورودی و دانه‌بندی محصول خروجی
+        Preliminary Equipment Selection
     </p>
 </header>
 
 <section class="panel">
 
-    <h2>مشخصات طراحی و خوراک</h2>
+    <h2>مشخصات ورودی و شرایط طراحی</h2>
 
     <div class="form-grid">
 
         <div class="field">
-            <label>ظرفیت خوراک (Throughput)</label>
-            <input type="number" id="tonnage" value="200" min="1">
-            <div class="unit">تن بر ساعت (t/h)</div>
+            <label>ظرفیت موردنیاز</label>
+            <input id="tonnage" type="number" value="200" min="1">
+            <div class="unit">t/h</div>
         </div>
 
         <div class="field">
-            <label>حداکثر ابعاد خوراک (Maximum Feed Size)</label>
-            <input type="number" id="feed" value="500" min="1">
-            <div class="unit">میلی‌متر (mm)</div>
+            <label>حداکثر ابعاد خوراک</label>
+            <input id="feed" type="number" value="500" min="1">
+            <div class="unit">mm</div>
         </div>
 
         <div class="field">
             <label>دانه‌بندی محصول (CSS)</label>
-            <input type="number" id="css" value="100" min="1">
-            <div class="unit">میلی‌متر (mm)</div>
+            <input id="css" type="number" value="100" min="1">
+            <div class="unit">mm</div>
         </div>
 
     </div>
 
-    <button onclick="calculate()">پیشنهاد مدل‌های مناسب</button>
+    <button onclick="calculate()">نمایش تجهیزات منطبق</button>
 
 </section>
 
 <section class="panel hidden" id="resultPanel">
 
-    <div class="results-title">
-        <h2>نتایج انتخاب سنگ‌شکن</h2>
-        <span class="count" id="resultCount"></span>
-    </div>
+    <h2>تجهیزات پیشنهادی</h2>
 
-    <div class="results-grid" id="results"></div>
+    <div class="result-summary" id="summary"></div>
 
-    <div class="warning">
-        توجه: اطلاعات ظرفیت و مشخصات مدل‌ها در این نسخه، داده‌های نمونه و
-        فرضی برای نمایش عملکرد ابزار هستند و مشخصات کاتالوگی سازندگان نیستند.
-        انتخاب نهایی باید با منحنی ظرفیت سازنده، سختی و سایندگی سنگ،
-        چگالی بالک، رطوبت و شرایط عملیاتی کنترل شود.
+    <div class="model-list" id="results"></div>
+
+    <div class="notice">
+        معیار نمایش: ظرفیت اسمی منتشرشده باید حداقل برابر ظرفیت درخواستی باشد؛
+        ابعاد خوراک باید در محدوده مجاز ورودی باشد و CSS در محدوده تنظیمات
+        اعلام‌شده سازنده قرار بگیرد.
+
+        اطلاعات ظرفیت در این بانک، ظرفیت حداکثر منتشرشده است و به معنی
+        تضمین ظرفیت در تمام تنظیمات CSS نیست. انتخاب نهایی باید با جدول
+        ظرفیت در CSS موردنظر و مشخصات ماده معدنی کنترل شود.
     </div>
 
 </section>
 
 <div class="footer">
-    Jaw Crusher Selection Tool | Preliminary Engineering Application
+    Jaw Crusher Selection Tool
 </div>
 
 </div>
 
 <script>
 
-// Sample equipment database
-// All values are illustrative, not manufacturer specifications.
+// 20 EQUIPMENT MODELS
+// Manufacturer specifications are used where available.
+// null means insufficient verified data for automatic selection.
 
 const crushers = [
-    {name:"JC 150×250", opening:150, width:250, capacity:5, maxCSS:40},
-    {name:"JC 200×300", opening:200, width:300, capacity:15, maxCSS:50},
-    {name:"JC 250×400", opening:250, width:400, capacity:25, maxCSS:60},
-    {name:"JC 400×600", opening:400, width:600, capacity:60, maxCSS:100},
-    {name:"JC 500×750", opening:500, width:750, capacity:100, maxCSS:125},
-    {name:"JC 600×900", opening:600, width:900, capacity:150, maxCSS:150},
-    {name:"JC 750×1060", opening:750, width:1060, capacity:250, maxCSS:180},
-    {name:"JC 900×1200", opening:900, width:1200, capacity:350, maxCSS:200},
-    {name:"JC 1000×1200", opening:1000, width:1200, capacity:450, maxCSS:250},
-    {name:"JC 1200×1500", opening:1200, width:1500, capacity:600, maxCSS:300}
+
+/* METSO - NORDBERG C SERIES */
+
+{
+    model:"Nordberg C80",
+    company:"Metso",
+    opening:"800 × 510",
+    feedLimit:510,
+    capacity:335,
+    cssMin:40,
+    cssMax:175,
+    power:75
+},
+
+{
+    model:"Nordberg C96",
+    company:"Metso",
+    opening:"930 × 580",
+    feedLimit:580,
+    capacity:390,
+    cssMin:60,
+    cssMax:200,
+    power:90
+},
+
+{
+    model:"Nordberg C106",
+    company:"Metso",
+    opening:"1060 × 700",
+    feedLimit:700,
+    capacity:500,
+    cssMin:70,
+    cssMax:200,
+    power:110
+},
+
+{
+    model:"Nordberg C116",
+    company:"Metso",
+    opening:"1150 × 760",
+    feedLimit:760,
+    capacity:520,
+    cssMin:70,
+    cssMax:250,
+    power:132
+},
+
+{
+    model:"Nordberg C120",
+    company:"Metso",
+    opening:"1200 × 870",
+    feedLimit:870,
+    capacity:540,
+    cssMin:70,
+    cssMax:175,
+    power:160
+},
+
+{
+    model:"Nordberg C130",
+    company:"Metso",
+    opening:"1300 × 1000",
+    feedLimit:1000,
+    capacity:831,
+    cssMin:100,
+    cssMax:250,
+    power:185
+},
+
+{
+    model:"Nordberg C150",
+    company:"Metso",
+    opening:"1400 × 1200",
+    feedLimit:1200,
+    capacity:880,
+    cssMin:125,
+    cssMax:250,
+    power:200
+},
+
+{
+    model:"Nordberg C160",
+    company:"Metso",
+    opening:"1600 × 1200",
+    feedLimit:1200,
+    capacity:1145,
+    cssMin:150,
+    cssMax:300,
+    power:250
+},
+
+{
+    model:"Nordberg C200",
+    company:"Metso",
+    opening:"2000 × 1500",
+    feedLimit:1500,
+    capacity:1435,
+    cssMin:175,
+    cssMax:300,
+    power:400
+},
+
+{
+    model:"Nordberg C3054",
+    company:"Metso",
+    opening:"1380 × 760",
+    feedLimit:760,
+    capacity:null,
+    cssMin:null,
+    cssMax:null,
+    power:160
+},
+
+/* SANDVIK - STATIONARY SERIES */
+
+{
+    model:"CJ211",
+    company:"Sandvik",
+    opening:"1100 × 700",
+    feedLimit:630,
+    capacity:490,
+    cssMin:60,
+    cssMax:200,
+    power:90
+},
+
+{
+    model:"CJ409",
+    company:"Sandvik",
+    opening:"895 × 660",
+    feedLimit:600,
+    capacity:null,
+    cssMin:40,
+    cssMax:180,
+    power:75
+},
+
+{
+    model:"CJ411",
+    company:"Sandvik",
+    opening:"1045 × 840",
+    feedLimit:760,
+    capacity:565,
+    cssMin:70,
+    cssMax:225,
+    power:110
+},
+
+{
+    model:"CJ412",
+    company:"Sandvik",
+    opening:"1200 × 830",
+    feedLimit:750,
+    capacity:790,
+    cssMin:70,
+    cssMax:275,
+    power:132
+},
+
+{
+    model:"CJ612",
+    company:"Sandvik",
+    opening:"1200 × 1100",
+    feedLimit:990,
+    capacity:null,
+    cssMin:115,
+    cssMax:275,
+    power:null
+},
+
+{
+    model:"CJ613",
+    company:"Sandvik",
+    opening:"1300 × 1130",
+    feedLimit:1070,
+    capacity:960,
+    cssMin:130,
+    cssMax:300,
+    power:160
+},
+
+{
+    model:"CJ615",
+    company:"Sandvik",
+    opening:"1500 × 1070",
+    feedLimit:960,
+    capacity:1085,
+    cssMin:115,
+    cssMax:300,
+    power:200
+},
+
+{
+    model:"CJ815",
+    company:"Sandvik",
+    opening:"1500 × 1300",
+    feedLimit:1170,
+    capacity:1160,
+    cssMin:145,
+    cssMax:300,
+    power:200
+},
+
+/* SANDVIK - MOBILE SERIES */
+
+{
+    model:"QJ241",
+    company:"Sandvik",
+    opening:"1000 × 650",
+    feedLimit:520,
+    capacity:225,
+    cssMin:50,
+    cssMax:130,
+    power:168
+},
+
+{
+    model:"QJ341",
+    company:"Sandvik",
+    opening:"1200 × 750",
+    feedLimit:650,
+    capacity:400,
+    cssMin:50,
+    cssMax:160,
+    power:280
+}
+
 ];
 
-function calculate() {
+function calculate(){
 
     const Q = Number(document.getElementById("tonnage").value);
     const feed = Number(document.getElementById("feed").value);
     const css = Number(document.getElementById("css").value);
 
-    if(!Q || !feed || !css || Q<=0 || feed<=0 || css<=0) {
-        alert("لطفاً تمام مقادیر را به‌درستی وارد کنید.");
+    if(!Q || !feed || !css || Q<=0 || feed<=0 || css<=0){
+        alert("لطفاً مقادیر ورودی را به درستی وارد کنید.");
         return;
     }
 
-    if(css >= feed) {
-        alert("مقدار CSS باید کوچک‌تر از ابعاد خوراک باشد.");
+    if(css>=feed){
+        alert("مقدار CSS باید از ابعاد خوراک کوچک‌تر باشد.");
         return;
     }
 
-    let results = crushers.map(c => {
+    // Only models with complete data and all three
+    // selection criteria satisfied are displayed.
 
-        let feedOK = feed <= c.opening * 0.8;
-        let capacityOK = Q <= c.capacity;
-        let cssOK = css <= c.maxCSS;
+    const suitable = crushers.filter(c => {
 
-        let score = 0;
+        const completeData =
+            c.capacity !== null &&
+            c.feedLimit !== null &&
+            c.cssMin !== null &&
+            c.cssMax !== null &&
+            c.power !== null;
 
-        if(feedOK) score += 40;
-        if(capacityOK) score += 40;
-        if(cssOK) score += 20;
+        if(!completeData) return false;
 
-        // Additional preference for smaller suitable equipment
-        if(feedOK && capacityOK && cssOK) {
-            score += Math.max(0, 10 - (c.capacity-Q)/c.capacity*10);
-        }
+        const capacityOK = Q <= c.capacity;
+        const feedOK = feed <= c.feedLimit;
+        const cssOK = css >= c.cssMin && css <= c.cssMax;
 
-        return {
-            ...c,
-            score: Math.min(100, Math.round(score)),
-            feedOK,
-            capacityOK,
-            cssOK
-        };
+        return capacityOK && feedOK && cssOK;
 
     });
 
-    results.sort((a,b) => {
-
-        const aValid = a.feedOK && a.capacityOK && a.cssOK;
-        const bValid = b.feedOK && b.capacityOK && b.cssOK;
-
-        if(aValid !== bValid) return aValid ? -1 : 1;
-
-        return a.score - b.score || a.capacity-b.capacity;
-    });
-
-    const suitable = results.filter(c =>
-        c.feedOK && c.capacityOK && c.cssOK
-    );
+    // Smaller adequate models appear first.
+    suitable.sort((a,b) => a.capacity-b.capacity);
 
     const output = document.getElementById("results");
     output.innerHTML = "";
 
-    results.forEach((c,i) => {
+    document.getElementById("resultPanel")
+        .classList.remove("hidden");
 
-        let best = i === 0 && suitable.length > 0;
+    if(suitable.length===0){
 
-        let status = [];
-
-        status.push(c.feedOK ? "ابعاد خوراک قابل قبول" : "دهانه ورودی ناکافی");
-        status.push(c.capacityOK ? "ظرفیت اسمی کافی" : "ظرفیت ناکافی");
-        status.push(c.cssOK ? "CSS در محدوده مدل" : "CSS خارج از محدوده مدل");
-
-        output.innerHTML += `
-            <div class="model-card ${best ? 'best' : ''}">
-
-                <div class="model-head">
-                    <div class="model-name">${c.name}</div>
-                    <div class="rank">
-                        ${best ? "پیشنهاد اول" : "رتبه " + (i+1)}
-                    </div>
-                </div>
-
-                <div class="specs">
-
-                    <div class="spec">
-                        <small>ابعاد دهانه ورودی</small>
-                        <strong>${c.opening} × ${c.width}</strong>
-                    </div>
-
-                    <div class="spec">
-                        <small>ظرفیت نمونه</small>
-                        <strong>${c.capacity} t/h</strong>
-                    </div>
-
-                    <div class="spec">
-                        <small>حداکثر CSS فرضی</small>
-                        <strong>${c.maxCSS} mm</strong>
-                    </div>
-
-                    <div class="spec">
-                        <small>ظرفیت درخواستی</small>
-                        <strong>${Q} t/h</strong>
-                    </div>
-
-                </div>
-
-                <div class="score-line">
-                    <span>امتیاز تطابق اولیه</span>
-                    <strong>${c.score}%</strong>
-                </div>
-
-                <div class="progress">
-                    <div style="width:${c.score}%"></div>
-                </div>
-
-                <div class="reason">
-                    ${status.join(" | ")}
-                </div>
-
+        output.innerHTML = `
+            <div class="no-result">
+                هیچ مدلی با تمام شرایط واردشده تطابق ندارد.
+                <br>
+                لطفاً ظرفیت، ابعاد خوراک یا CSS را بازبینی کنید.
             </div>
         `;
 
-    });
+    }else{
 
-    document.getElementById("resultCount").innerText =
-        suitable.length + " مدل دارای شرایط اولیه قابل قبول";
+        suitable.forEach(c => {
 
-    document.getElementById("resultPanel").classList.remove("hidden");
+            output.innerHTML += `
+
+                <div class="model">
+
+                    <h3>${c.model}</h3>
+
+                    <div class="model-company">
+                        Manufacturer: ${c.company}
+                    </div>
+
+                    <div class="model-details">
+
+                        <div class="detail">
+                            <small>ابعاد دهانه ورودی</small>
+                            <strong>${c.opening} mm</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>حداکثر ظرفیت منتشرشده</small>
+                            <strong>${c.capacity} t/h</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>توان موتور</small>
+                            <strong>${c.power} kW</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>محدوده CSS</small>
+                            <strong>${c.cssMin}–${c.cssMax} mm</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    document.getElementById("summary").innerHTML =
+        `ظرفیت موردنیاز: <b>${Q} t/h</b> |
+         خوراک: <b>${feed} mm</b> |
+         CSS: <b>${css} mm</b>
+         <br>
+         تعداد مدل‌های منطبق: <b>${suitable.length}</b> از 20 مدل`;
 
     document.getElementById("resultPanel").scrollIntoView({
         behavior:"smooth",
