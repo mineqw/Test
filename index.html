@@ -1,511 +1,541 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jaw Crusher Selector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaw Crusher Selection</title>
 
 <style>
+:root{
+    --bg:#f5f6f4;
+    --white:#fff;
+    --text:#252b29;
+    --muted:#858d88;
+    --line:#e6e9e5;
+    --green:#315d4c;
+    --green-light:#eaf1ed;
+    --red:#a44c43;
+}
+
 *{box-sizing:border-box}
 
 body{
     margin:0;
+    background:var(--bg);
+    color:var(--text);
     font-family:Tahoma,Arial,sans-serif;
-    background:#f2f5f9;
-    color:#263445;
+    font-size:13px;
 }
+
+button,input{font-family:inherit}
+
+.login{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.login-box{
+    background:white;
+    width:100%;
+    max-width:350px;
+    padding:35px;
+    border:1px solid var(--line);
+}
+
+.login-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.login-sub{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:28px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:1px solid var(--line);
+    background:#fafbf9;
+    outline:none;
+    direction:ltr;
+    border-radius:3px;
+}
+
+.login-box input:focus,
+.field input:focus{
+    border-color:var(--green);
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    background:var(--green);
+    color:white;
+    border:0;
+    cursor:pointer;
+    margin-top:5px;
+    border-radius:3px;
+}
+
+.error{
+    color:var(--red);
+    font-size:11px;
+    margin-top:12px;
+    min-height:15px;
+}
+
+#application{display:none}
 
 .container{
-    max-width:1050px;
-    margin:35px auto;
-    padding:18px;
+    max-width:1100px;
+    margin:auto;
+    padding:35px 24px;
 }
 
-.header{
-    background:#193653;
-    color:white;
-    padding:28px;
-    border-radius:12px;
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;
+    margin-bottom:30px;
+}
+
+.brand{
+    font-size:19px;
+    font-weight:bold;
+    letter-spacing:-.4px;
+}
+
+.brand span{
+    color:var(--green);
+}
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.status{
+    color:var(--green);
+    font-size:11px;
+}
+
+.logout{
+    background:none;
+    border:0;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:11px;
+}
+
+.heading{
+    margin-bottom:25px;
+}
+
+.heading h1{
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 9px;
+}
+
+.heading p{
+    color:var(--muted);
+    font-size:12px;
+    margin:0;
+    line-height:2;
+}
+
+.section{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:24px;
     margin-bottom:22px;
 }
 
-.header h1{
-    font-size:23px;
-    margin:0 0 12px;
-}
-
-.header p{
+.section-title{
+    font-weight:bold;
     font-size:13px;
-    line-height:2;
-    color:#d5e0eb;
-    margin:0;
+    margin-bottom:22px;
 }
 
-.panel{
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    margin-bottom:20px;
-    box-shadow:0 3px 12px #00000008;
-}
-
-.panel h2{
-    color:#193653;
-    font-size:17px;
-    margin:0 0 22px;
-}
-
-.form-grid{
+.inputs{
     display:grid;
     grid-template-columns:repeat(3,1fr);
-    gap:18px;
+    gap:22px;
 }
 
 .field label{
     display:block;
-    font-size:13px;
-    font-weight:bold;
-    margin-bottom:9px;
+    font-size:12px;
+    color:#626c66;
+    margin-bottom:10px;
 }
 
 .field input{
     width:100%;
-    padding:12px;
-    border:1px solid #d5deea;
-    border-radius:7px;
+    padding:11px;
+    border:1px solid var(--line);
+    background:#fafbf9;
     font-size:15px;
     direction:ltr;
-}
-
-.field input:focus{
     outline:none;
-    border-color:#2874bd;
+    border-radius:3px;
+    color:var(--text);
 }
 
-.unit{
-    color:#8290a0;
-    font-size:11px;
-    margin-top:6px;
+.field small{
+    display:block;
+    color:#a0a7a2;
+    font-size:10px;
+    margin-top:7px;
 }
 
-button{
-    background:#1768ac;
-    color:white;
-    border:0;
-    border-radius:7px;
-    padding:13px 28px;
-    font-family:inherit;
-    cursor:pointer;
-    margin-top:22px;
-    font-size:14px;
-}
-
-button:hover{
-    background:#104e84;
-}
-
-.result-summary{
-    background:#eef5fb;
-    padding:15px;
-    border-radius:8px;
-    margin-bottom:18px;
-    font-size:13px;
-    line-height:2;
-}
-
-.model-list{
+.result-head{
     display:flex;
-    flex-direction:column;
-    gap:12px;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
 }
 
-.model{
-    border:1px solid #dfe6ed;
-    border-radius:9px;
-    padding:17px;
-    background:#fff;
-}
-
-.model h3{
-    color:#173b60;
-    font-size:16px;
+.result-head h2{
+    font-size:15px;
     margin:0;
 }
 
-.model-company{
-    color:#64748b;
+.counter{
+    font-size:11px;
+    color:var(--green);
+    background:var(--green-light);
+    padding:7px 11px;
+    border-radius:3px;
+}
+
+.summary{
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:18px;
+}
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th{
+    text-align:right;
+    background:#f6f7f5;
+    padding:13px 12px;
+    font-size:11px;
+    font-weight:normal;
+    color:#727b75;
+    white-space:nowrap;
+}
+
+td{
+    padding:15px 12px;
+    border-bottom:1px solid var(--line);
     font-size:12px;
-    margin-top:6px;
+    white-space:nowrap;
 }
 
-.model-details{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:10px;
-    margin-top:16px;
+tbody tr:hover{
+    background:#fafbf9;
 }
 
-.detail{
-    background:#f4f7fa;
-    padding:11px;
-    border-radius:6px;
-}
-
-.detail small{
-    display:block;
-    color:#64748b;
-    font-size:11px;
-    margin-bottom:7px;
-}
-
-.detail strong{
-    font-size:14px;
+.model-name{
+    font-weight:bold;
+    color:var(--green);
     direction:ltr;
-    display:inline-block;
+    text-align:right;
 }
 
-.no-result{
-    padding:25px;
-    background:#fff8e9;
-    color:#805c12;
-    border-radius:8px;
+.company{
+    color:#626c66;
+}
+
+.number{
+    direction:ltr;
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+}
+
+.empty{
+    padding:35px 15px;
     text-align:center;
-    font-size:13px;
-    line-height:2;
+    color:var(--muted);
+    line-height:2.2;
+    border:1px dashed var(--line);
 }
 
-.notice{
+.note{
     margin-top:18px;
-    padding:13px;
-    border:1px solid #eadcae;
-    background:#fffaf0;
-    color:#745c26;
-    font-size:11px;
-    line-height:2;
-    border-radius:7px;
+    color:#8b918c;
+    font-size:10px;
+    line-height:2.2;
 }
-
-.hidden{display:none}
 
 .footer{
     text-align:center;
-    color:#8995a5;
-    font-size:11px;
     padding:20px;
+    color:#a0a7a2;
+    font-size:10px;
 }
 
-@media(max-width:750px){
-    .form-grid{grid-template-columns:1fr}
-    .model-details{grid-template-columns:repeat(2,1fr)}
-    .container{margin:10px auto}
+@media(max-width:650px){
+    .container{padding:20px 13px}
+    .inputs{grid-template-columns:1fr;gap:18px}
+    .section{padding:17px}
+    .heading h1{font-size:19px}
+    .brand{font-size:16px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- LOGIN -->
 
-<header class="header">
-    <h1>سیستم انتخاب سنگ‌شکن فکی</h1>
-    <p>
-        Jaw Crusher Selection Tool<br>
-        Preliminary Equipment Selection
-    </p>
-</header>
+<div class="login" id="loginPage">
+    <div class="login-box">
+        <div class="login-title">Equipment Selection</div>
+        <div class="login-sub">Jaw Crusher Selection System</div>
 
-<section class="panel">
+        <input id="username" type="text"
+               placeholder="Username" autocomplete="username">
 
-    <h2>مشخصات ورودی و شرایط طراحی</h2>
+        <input id="password" type="password"
+               placeholder="Password" autocomplete="current-password">
 
-    <div class="form-grid">
+        <button onclick="login()">Sign in</button>
 
-        <div class="field">
-            <label>ظرفیت موردنیاز</label>
-            <input id="tonnage" type="number" value="200" min="1">
-            <div class="unit">t/h</div>
-        </div>
-
-        <div class="field">
-            <label>حداکثر ابعاد خوراک</label>
-            <input id="feed" type="number" value="500" min="1">
-            <div class="unit">mm</div>
-        </div>
-
-        <div class="field">
-            <label>دانه‌بندی محصول (CSS)</label>
-            <input id="css" type="number" value="100" min="1">
-            <div class="unit">mm</div>
-        </div>
-
+        <div class="error" id="loginError"></div>
     </div>
-
-    <button onclick="calculate()">نمایش تجهیزات منطبق</button>
-
-</section>
-
-<section class="panel hidden" id="resultPanel">
-
-    <h2>تجهیزات پیشنهادی</h2>
-
-    <div class="result-summary" id="summary"></div>
-
-    <div class="model-list" id="results"></div>
-
-    <div class="notice">
-        معیار نمایش: ظرفیت اسمی منتشرشده باید حداقل برابر ظرفیت درخواستی باشد؛
-        ابعاد خوراک باید در محدوده مجاز ورودی باشد و CSS در محدوده تنظیمات
-        اعلام‌شده سازنده قرار بگیرد.
-
-        اطلاعات ظرفیت در این بانک، ظرفیت حداکثر منتشرشده است و به معنی
-        تضمین ظرفیت در تمام تنظیمات CSS نیست. انتخاب نهایی باید با جدول
-        ظرفیت در CSS موردنظر و مشخصات ماده معدنی کنترل شود.
-    </div>
-
-</section>
-
-<div class="footer">
-    Jaw Crusher Selection Tool
 </div>
 
+<!-- APPLICATION -->
+
+<div id="application">
+
+<div class="container">
+
+    <header class="topbar">
+        <div class="brand">JAW <span>CRUSHER</span></div>
+
+        <div class="top-right">
+            <span class="status">● Online</span>
+            <button class="logout" onclick="logout()">خروج</button>
+        </div>
+    </header>
+
+    <div class="heading">
+        <h1>انتخاب سنگ‌شکن فکی</h1>
+        <p>
+            بررسی و انتخاب تجهیزات بر اساس ظرفیت، ابعاد خوراک و تنظیم دهانه خروجی
+        </p>
+    </div>
+
+    <section class="section">
+
+        <div class="section-title">مشخصات فرآیندی</div>
+
+        <div class="inputs">
+
+            <div class="field">
+                <label>ظرفیت موردنیاز</label>
+                <input type="number" id="tonnage" value="200" min="1">
+                <small>Throughput (t/h)</small>
+            </div>
+
+            <div class="field">
+                <label>حداکثر ابعاد خوراک</label>
+                <input type="number" id="feed" value="500" min="1">
+                <small>Maximum Feed Size (mm)</small>
+            </div>
+
+            <div class="field">
+                <label>تنظیم دهانه خروجی</label>
+                <input type="number" id="css" value="100" min="1">
+                <small>Closed Side Setting - CSS (mm)</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <div class="result-head">
+            <h2>مدل‌های منطبق</h2>
+            <span class="counter" id="count">0 مدل</span>
+        </div>
+
+        <div class="summary" id="summary">
+            نتایج بر اساس مشخصات واردشده
+        </div>
+
+        <div class="table-wrap" id="tableWrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>مدل</th>
+                        <th>سازنده</th>
+                        <th>ابعاد دهانه (mm)</th>
+                        <th>ظرفیت (t/h)</th>
+                        <th>توان (kW)</th>
+                        <th>محدوده CSS (mm)</th>
+                    </tr>
+                </thead>
+                <tbody id="results"></tbody>
+            </table>
+
+        </div>
+
+        <div class="empty" id="empty" style="display:none">
+            هیچ تجهیزی با تمام شرایط واردشده مطابقت ندارد.
+            <br>
+            لطفاً مشخصات فرآیندی را بازبینی کنید.
+        </div>
+
+        <div class="note">
+            توجه: نتایج صرفاً بر اساس معیارهای غربالگری اولیه نمایش داده می‌شوند.
+            ظرفیت واقعی به مشخصات ماده معدنی و منحنی عملکرد سازنده در CSS
+            انتخابی وابسته است. اطلاعات این بانک باید پیش از استفاده مهندسی
+            با کاتالوگ رسمی سازندگان تطبیق داده شوند.
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Jaw Crusher Selection | Engineering Tool
+    </div>
+
+</div>
 </div>
 
 <script>
 
-// 20 EQUIPMENT MODELS
-// Manufacturer specifications are used where available.
-// null means insufficient verified data for automatic selection.
+// LOGIN SETTINGS
+const USERNAME = "11";
+const PASSWORD = "22";
+
+// EQUIPMENT DATABASE
+// Values are illustrative and require catalogue verification.
 
 const crushers = [
 
-/* METSO - NORDBERG C SERIES */
+{model:"C80",company:"Metso",opening:"800 × 510",
+feed:510,capacity:335,min:40,max:175,power:75},
 
-{
-    model:"Nordberg C80",
-    company:"Metso",
-    opening:"800 × 510",
-    feedLimit:510,
-    capacity:335,
-    cssMin:40,
-    cssMax:175,
-    power:75
-},
+{model:"C96",company:"Metso",opening:"930 × 580",
+feed:580,capacity:390,min:60,max:200,power:90},
 
-{
-    model:"Nordberg C96",
-    company:"Metso",
-    opening:"930 × 580",
-    feedLimit:580,
-    capacity:390,
-    cssMin:60,
-    cssMax:200,
-    power:90
-},
+{model:"C106",company:"Metso",opening:"1060 × 700",
+feed:700,capacity:500,min:70,max:200,power:110},
 
-{
-    model:"Nordberg C106",
-    company:"Metso",
-    opening:"1060 × 700",
-    feedLimit:700,
-    capacity:500,
-    cssMin:70,
-    cssMax:200,
-    power:110
-},
+{model:"C116",company:"Metso",opening:"1150 × 760",
+feed:760,capacity:520,min:70,max:250,power:132},
 
-{
-    model:"Nordberg C116",
-    company:"Metso",
-    opening:"1150 × 760",
-    feedLimit:760,
-    capacity:520,
-    cssMin:70,
-    cssMax:250,
-    power:132
-},
+{model:"C120",company:"Metso",opening:"1200 × 870",
+feed:870,capacity:540,min:70,max:175,power:160},
 
-{
-    model:"Nordberg C120",
-    company:"Metso",
-    opening:"1200 × 870",
-    feedLimit:870,
-    capacity:540,
-    cssMin:70,
-    cssMax:175,
-    power:160
-},
+{model:"C130",company:"Metso",opening:"1300 × 1000",
+feed:1000,capacity:831,min:100,max:250,power:185},
 
-{
-    model:"Nordberg C130",
-    company:"Metso",
-    opening:"1300 × 1000",
-    feedLimit:1000,
-    capacity:831,
-    cssMin:100,
-    cssMax:250,
-    power:185
-},
+{model:"C150",company:"Metso",opening:"1400 × 1200",
+feed:1200,capacity:880,min:125,max:250,power:200},
 
-{
-    model:"Nordberg C150",
-    company:"Metso",
-    opening:"1400 × 1200",
-    feedLimit:1200,
-    capacity:880,
-    cssMin:125,
-    cssMax:250,
-    power:200
-},
+{model:"C160",company:"Metso",opening:"1600 × 1200",
+feed:1200,capacity:1145,min:150,max:300,power:250},
 
-{
-    model:"Nordberg C160",
-    company:"Metso",
-    opening:"1600 × 1200",
-    feedLimit:1200,
-    capacity:1145,
-    cssMin:150,
-    cssMax:300,
-    power:250
-},
+{model:"C200",company:"Metso",opening:"2000 × 1500",
+feed:1500,capacity:1435,min:175,max:300,power:400},
 
-{
-    model:"Nordberg C200",
-    company:"Metso",
-    opening:"2000 × 1500",
-    feedLimit:1500,
-    capacity:1435,
-    cssMin:175,
-    cssMax:300,
-    power:400
-},
+{model:"C3054",company:"Metso",opening:"1380 × 760",
+feed:760,capacity:null,min:null,max:null,power:160},
 
-{
-    model:"Nordberg C3054",
-    company:"Metso",
-    opening:"1380 × 760",
-    feedLimit:760,
-    capacity:null,
-    cssMin:null,
-    cssMax:null,
-    power:160
-},
+{model:"CJ211",company:"Sandvik",opening:"1100 × 700",
+feed:630,capacity:490,min:60,max:200,power:90},
 
-/* SANDVIK - STATIONARY SERIES */
+{model:"CJ409",company:"Sandvik",opening:"895 × 660",
+feed:600,capacity:null,min:40,max:180,power:75},
 
-{
-    model:"CJ211",
-    company:"Sandvik",
-    opening:"1100 × 700",
-    feedLimit:630,
-    capacity:490,
-    cssMin:60,
-    cssMax:200,
-    power:90
-},
+{model:"CJ411",company:"Sandvik",opening:"1045 × 840",
+feed:760,capacity:565,min:70,max:225,power:110},
 
-{
-    model:"CJ409",
-    company:"Sandvik",
-    opening:"895 × 660",
-    feedLimit:600,
-    capacity:null,
-    cssMin:40,
-    cssMax:180,
-    power:75
-},
+{model:"CJ412",company:"Sandvik",opening:"1200 × 830",
+feed:750,capacity:790,min:70,max:275,power:132},
 
-{
-    model:"CJ411",
-    company:"Sandvik",
-    opening:"1045 × 840",
-    feedLimit:760,
-    capacity:565,
-    cssMin:70,
-    cssMax:225,
-    power:110
-},
+{model:"CJ612",company:"Sandvik",opening:"1200 × 1100",
+feed:990,capacity:null,min:115,max:275,power:null},
 
-{
-    model:"CJ412",
-    company:"Sandvik",
-    opening:"1200 × 830",
-    feedLimit:750,
-    capacity:790,
-    cssMin:70,
-    cssMax:275,
-    power:132
-},
+{model:"CJ613",company:"Sandvik",opening:"1300 × 1130",
+feed:1070,capacity:960,min:130,max:300,power:160},
 
-{
-    model:"CJ612",
-    company:"Sandvik",
-    opening:"1200 × 1100",
-    feedLimit:990,
-    capacity:null,
-    cssMin:115,
-    cssMax:275,
-    power:null
-},
+{model:"CJ615",company:"Sandvik",opening:"1500 × 1070",
+feed:960,capacity:1085,min:115,max:300,power:200},
 
-{
-    model:"CJ613",
-    company:"Sandvik",
-    opening:"1300 × 1130",
-    feedLimit:1070,
-    capacity:960,
-    cssMin:130,
-    cssMax:300,
-    power:160
-},
+{model:"CJ815",company:"Sandvik",opening:"1500 × 1300",
+feed:1170,capacity:1160,min:145,max:300,power:200},
 
-{
-    model:"CJ615",
-    company:"Sandvik",
-    opening:"1500 × 1070",
-    feedLimit:960,
-    capacity:1085,
-    cssMin:115,
-    cssMax:300,
-    power:200
-},
+{model:"QJ241",company:"Sandvik",opening:"1000 × 650",
+feed:520,capacity:225,min:50,max:130,power:168},
 
-{
-    model:"CJ815",
-    company:"Sandvik",
-    opening:"1500 × 1300",
-    feedLimit:1170,
-    capacity:1160,
-    cssMin:145,
-    cssMax:300,
-    power:200
-},
-
-/* SANDVIK - MOBILE SERIES */
-
-{
-    model:"QJ241",
-    company:"Sandvik",
-    opening:"1000 × 650",
-    feedLimit:520,
-    capacity:225,
-    cssMin:50,
-    cssMax:130,
-    power:168
-},
-
-{
-    model:"QJ341",
-    company:"Sandvik",
-    opening:"1200 × 750",
-    feedLimit:650,
-    capacity:400,
-    cssMin:50,
-    cssMax:160,
-    power:280
-}
+{model:"QJ341",company:"Sandvik",opening:"1200 × 750",
+feed:650,capacity:400,min:50,max:160,power:280}
 
 ];
+
+// LOGIN FUNCTION
+
+function login(){
+
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+
+    if(u === USERNAME && p === PASSWORD){
+
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("application").style.display="block";
+
+        document.getElementById("loginError").innerText="";
+
+        calculate();
+
+    }else{
+
+        document.getElementById("loginError").innerText=
+        "نام کاربری یا رمز عبور صحیح نیست.";
+
+    }
+
+}
+
+function logout(){
+
+    document.getElementById("application").style.display="none";
+    document.getElementById("loginPage").style.display="flex";
+
+    document.getElementById("username").value="";
+    document.getElementById("password").value="";
+
+}
+
+// LIVE CALCULATION
 
 function calculate(){
 
@@ -513,119 +543,101 @@ function calculate(){
     const feed = Number(document.getElementById("feed").value);
     const css = Number(document.getElementById("css").value);
 
-    if(!Q || !feed || !css || Q<=0 || feed<=0 || css<=0){
-        alert("لطفاً مقادیر ورودی را به درستی وارد کنید.");
+    const results = document.getElementById("results");
+    const empty = document.getElementById("empty");
+    const table = document.getElementById("tableWrap");
+    const count = document.getElementById("count");
+    const summary = document.getElementById("summary");
+
+    results.innerHTML="";
+
+    if(!Q || !feed || !css || Q<=0 || feed<=0 || css<=0 || css>=feed){
+
+        table.style.display="none";
+        empty.style.display="block";
+        count.innerText="0 مدل";
+        summary.innerText="مقادیر ورودی معتبر نیستند.";
         return;
+
     }
 
-    if(css>=feed){
-        alert("مقدار CSS باید از ابعاد خوراک کوچک‌تر باشد.");
-        return;
-    }
+    const suitable = crushers.filter(c=>{
 
-    // Only models with complete data and all three
-    // selection criteria satisfied are displayed.
+        // Incomplete data is not accepted
+        if(
+            c.capacity===null ||
+            c.feed===null ||
+            c.min===null ||
+            c.max===null ||
+            c.power===null
+        ) return false;
 
-    const suitable = crushers.filter(c => {
-
-        const completeData =
-            c.capacity !== null &&
-            c.feedLimit !== null &&
-            c.cssMin !== null &&
-            c.cssMax !== null &&
-            c.power !== null;
-
-        if(!completeData) return false;
-
-        const capacityOK = Q <= c.capacity;
-        const feedOK = feed <= c.feedLimit;
-        const cssOK = css >= c.cssMin && css <= c.cssMax;
-
-        return capacityOK && feedOK && cssOK;
+        return (
+            Q<=c.capacity &&
+            feed<=c.feed &&
+            css>=c.min &&
+            css<=c.max
+        );
 
     });
 
-    // Smaller adequate models appear first.
-    suitable.sort((a,b) => a.capacity-b.capacity);
+    suitable.sort((a,b)=>a.capacity-b.capacity);
 
-    const output = document.getElementById("results");
-    output.innerHTML = "";
+    suitable.forEach(c=>{
 
-    document.getElementById("resultPanel")
-        .classList.remove("hidden");
+        results.innerHTML += `
+        <tr>
+            <td class="model-name">${c.model}</td>
+            <td class="company">${c.company}</td>
+            <td class="number">${c.opening}</td>
+            <td class="number">${c.capacity}</td>
+            <td class="number">${c.power}</td>
+            <td class="number">${c.min} – ${c.max}</td>
+        </tr>
+        `;
+
+    });
+
+    count.innerText=suitable.length+" مدل";
+
+    summary.innerText=
+    `ظرفیت: ${Q} t/h  |  خوراک: ${feed} mm  |  CSS: ${css} mm`;
 
     if(suitable.length===0){
 
-        output.innerHTML = `
-            <div class="no-result">
-                هیچ مدلی با تمام شرایط واردشده تطابق ندارد.
-                <br>
-                لطفاً ظرفیت، ابعاد خوراک یا CSS را بازبینی کنید.
-            </div>
-        `;
+        table.style.display="none";
+        empty.style.display="block";
 
     }else{
 
-        suitable.forEach(c => {
-
-            output.innerHTML += `
-
-                <div class="model">
-
-                    <h3>${c.model}</h3>
-
-                    <div class="model-company">
-                        Manufacturer: ${c.company}
-                    </div>
-
-                    <div class="model-details">
-
-                        <div class="detail">
-                            <small>ابعاد دهانه ورودی</small>
-                            <strong>${c.opening} mm</strong>
-                        </div>
-
-                        <div class="detail">
-                            <small>حداکثر ظرفیت منتشرشده</small>
-                            <strong>${c.capacity} t/h</strong>
-                        </div>
-
-                        <div class="detail">
-                            <small>توان موتور</small>
-                            <strong>${c.power} kW</strong>
-                        </div>
-
-                        <div class="detail">
-                            <small>محدوده CSS</small>
-                            <strong>${c.cssMin}–${c.cssMax} mm</strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            `;
-
-        });
+        table.style.display="block";
+        empty.style.display="none";
 
     }
 
-    document.getElementById("summary").innerHTML =
-        `ظرفیت موردنیاز: <b>${Q} t/h</b> |
-         خوراک: <b>${feed} mm</b> |
-         CSS: <b>${css} mm</b>
-         <br>
-         تعداد مدل‌های منطبق: <b>${suitable.length}</b> از 20 مدل`;
+}
 
-    document.getElementById("resultPanel").scrollIntoView({
-        behavior:"smooth",
-        block:"start"
+// UPDATE RESULTS WHEN INPUT CHANGES
+
+["tonnage","feed","css"].forEach(id=>{
+
+    document.getElementById(id).addEventListener("input",calculate);
+
+});
+
+// LOGIN WITH ENTER KEY
+
+document.querySelectorAll(".login-box input").forEach(input=>{
+
+    input.addEventListener("keydown",e=>{
+
+        if(e.key==="Enter") login();
+
     });
 
-}
+});
 
 </script>
 
 </body>
 </html>
-```
